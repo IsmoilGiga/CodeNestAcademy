@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeNest Academy | Home</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-container">
+            <a href="{% url 'home' %}" class="logo">
+                <i class="ph-fill ph-code-block"></i>
+                CodeNest
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="{% url 'home' %}" class="nav-link active">Home</a></li>
+                <li><a href="{% url 'courses' %}" class="nav-link">Courses</a></li>
+                <li><a href="{% url 'mentors' %}" class="nav-link">Mentors</a></li>
+                <li><a href="{% url 'portfolio' %}" class="nav-link">Portfolio</a></li>
+                <li><a href="{% url 'team' %}" class="nav-link">Team</a></li>
+                <li style="display: none;" class="mobile-cta">
+                    <a href="tel:+1234567890" class="btn btn-primary">
+                        <i class="ph ph-phone-call"></i> +1 234 567 890
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="ph-fill ph-moon"></i>
+                </button>
+                <a href="tel:+1234567890" class="btn btn-primary">
+                    <i class="ph ph-phone-call"></i> Call Us
+                </a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <section class="page-section">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero-content">
+                        <h1>Shape Your Future with <span>CodeNest</span> Academy</h1>
+                        <p>Master the most in-demand tech skills. Learn from industry experts and build a powerful portfolio to launch your IT career today.</p>
+
+                        <form class="hero-form" method="POST">
+                            {% csrf_token %}
+                            <h3>Start Your Journey</h3>
+                            <div class="form-group">
+                                <input type="text" name="name" placeholder="Your Full Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" name="phone" placeholder="Your Phone Number" required>
+
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                Get Free Consultation <i class="ph ph-arrow-right"></i>
+                            </button>
+                        </form>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Students learning coding">
+                    </div>
+                </div>
+
+                <!-- Pure JS Carousel -->
+                <div class="carousel-section">
+                    <h2 style="font-size: 2rem; margin-bottom: 2rem;">Why Choose Us?</h2>
+                    <div class="carousel-container">
+                        <button class="carousel-btn prev" id="carousel-prev"><i class="ph ph-caret-left"></i></button>
+                        <div class="carousel-track" id="carousel-track">
+                            <div class="carousel-slide">
+                                <i class="ph-fill ph-chalkboard-teacher"></i>
+                                <h3>Expert Mentors</h3>
+                                <p>Learn directly from senior developers and designers working in top tech companies.</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <i class="ph-fill ph-briefcase"></i>
+                                <h3>Career Support</h3>
+                                <p>We don't just teach. We help you build your resume, prepare for interviews, and find your dream job.</p>
+                            </div>
+                            <div class="carousel-slide">
+                                <i class="ph-fill ph-laptop"></i>
+                                <h3>Practical Projects</h3>
+                                <p>Build real-world applications that you can proudly showcase in your professional portfolio.</p>
+                            </div>
+                        </div>
+                        <button class="carousel-btn next" id="carousel-next"><i class="ph ph-caret-right"></i></button>
+                    </div>
+                    <div class="carousel-dots" id="carousel-dots">
+                        <div class="dot active" data-index="0"></div>
+                        <div class="dot" data-index="1"></div>
+                        <div class="dot" data-index="2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="logo mb-4">
+                        <i class="ph-fill ph-code-block"></i>
+                        CodeNest
+                    </div>
+                    <p>Empowering the next generation of tech leaders through accessible, high-quality IT education.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'home' %}" style="color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Home</a></li>
+                        <li><a href="{% url 'courses' %}" style="color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Courses</a></li>
+                        <li><a href="{% url 'mentors' %}" style="color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Mentors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p><i class="ph-fill ph-envelope-simple"></i> hello@codenest.edu</p>
+                    <p><i class="ph-fill ph-phone"></i> +1 234 567 890</p>
+                    <p><i class="ph-fill ph-map-pin"></i> 123 Tech Valley, CA 94043</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CodeNest Academy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>

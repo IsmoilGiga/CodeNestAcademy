@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeNest Academy | Mentors</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="container nav-container">
+            <a href="{% url 'home' %}" class="logo">
+                <i class="ph-fill ph-code-block"></i>
+                CodeNest
+            </a>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="{% url 'home' %}" class="nav-link active">Home</a></li>
+                <li><a href="{% url 'courses' %}" class="nav-link">Courses</a></li>
+                <li><a href="{% url 'mentors' %}" class="nav-link">Mentors</a></li>
+                <li><a href="{% url 'portfolio' %}" class="nav-link">Portfolio</a></li>
+                <li><a href="{% url 'team' %}" class="nav-link">Team</a></li>
+                <li style="display: none;" class="mobile-cta">
+                    <a href="tel:+1234567890" class="btn btn-primary">
+                        <i class="ph ph-phone-call"></i> +1 234 567 890
+                    </a>
+                </li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="ph-fill ph-moon"></i>
+                </button>
+                <a href="tel:+1234567890" class="btn btn-primary">
+                    <i class="ph ph-phone-call"></i> Call Us
+                </a>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <section class="page-section">
+            <div class="container">
+                <h2>Learn From The Best</h2>
+<div class="grid" id="mentors-grid">
+
+    {% for mentor in mentors %}
+    <div class="card mentor-card mentor-item">
+
+        <div class="card-img-wrapper">
+            <img src="{{ mentor.image.url }}" alt="{{ mentor.name }}">
+        </div>
+
+        <h3 class="card-title">{{ mentor.name }}</h3>
+        <div class="mentor-role">{{ mentor.role }}</div>
+        <p class="card-desc">{{ mentor.description }}</p>
+
+        <div class="social-links">
+            <a href="{{ mentor.linkedin }}"><i class="ph-fill ph-linkedin-logo"></i></a>
+            <a href="{{ mentor.github }}"><i class="ph-fill ph-github-logo"></i></a>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+                <!-- Pagination Controls -->
+                <div class="pagination" id="mentors-pagination"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <div class="logo mb-4">
+                        <i class="ph-fill ph-code-block"></i>
+                        CodeNest
+                    </div>
+                    <p>Empowering the next generation of tech leaders through accessible, high-quality IT education.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'home' %}" style="color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Home</a></li>
+                        <li><a href="{% url 'courses' %}" style="color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Courses</a></li>
+                        <li><a href="{% url 'mentors' %}" style="color: var(--text-muted); display: block; margin-bottom: 0.5rem;">Mentors</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <p><i class="ph-fill ph-envelope-simple"></i> hello@codenest.edu</p>
+                    <p><i class="ph-fill ph-phone"></i> +1 234 567 890</p>
+                    <p><i class="ph-fill ph-map-pin"></i> 123 Tech Valley, CA 94043</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 CodeNest Academy. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
